@@ -1,0 +1,75 @@
+# Reading pref.tcl
+# do PTLC_run_msim_rtl_verilog.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 2020.1 Lib Mapping Utility 2020.02 Feb 28 2020
+# vmap work rtl_work 
+# Copying C:/intelFPGA_lite/20.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vlog -vlog01compat -work work +incdir+C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC {C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC/PTLC.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 17:19:14 on Dec 08,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC" C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC/PTLC.v 
+# -- Compiling module PTLC
+# 
+# Top level modules:
+# 	PTLC
+# End time: 17:19:14 on Dec 08,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vlog -vlog01compat -work work +incdir+C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC {C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC/tb_PTLC.v}
+# Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 17:19:14 on Dec 08,2026
+# vlog -reportprogress 300 -vlog01compat -work work "+incdir+C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC" C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC/tb_PTLC.v 
+# -- Compiling module tb_PTLC
+# 
+# Top level modules:
+# 	tb_PTLC
+# End time: 17:19:14 on Dec 08,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L fiftyfivenm_ver -L rtl_work -L work -voptargs="+acc"  tb_PTLC
+# vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L fiftyfivenm_ver -L rtl_work -L work -voptargs=""+acc"" tb_PTLC 
+# Start time: 17:19:14 on Dec 08,2026
+# Loading work.tb_PTLC
+# Loading work.PTLC
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# [0] SAFETY FAIL: not exactly one vehicle light on
+# [0] SAFETY FAIL: WALK and DONT_WALK not complementary
+# [21000] PASS:  RESET_GRN
+# [51000] PASS:  IDLE_HOLD
+# [61000] PASS:   PEND_GRN
+# [91000] PASS:  PEND_WAIT
+# [111000] PASS:     YELLOW
+# [131000] PASS:   YEL_HOLD
+# [151000] PASS:   RED_WALK
+# [171000] PASS:  WALK_HOLD
+# [191000] PASS:  RED_DWALK
+# [211000] PASS:   CLR_HOLD
+# [231000] PASS:   BACK_GRN
+# [261000] PASS:  NO_QUEUED
+# [271000] PASS:   B2B_IDLE
+# [281000] PASS:   B2B_PEND
+# [291000] PASS:    B2B_YEL
+# [301000] PASS:   B2B_WALK
+# [311000] PASS:    B2B_CLR
+# [321000] PASS:    B2B_GRN
+# [381000] PASS:   WALK_BFR
+# [387000] PASS:  ASYNC_RST
+# [401000] PASS:   POST_RST
+# TESTS FAILED: 2 error(s)
+# ** Note: $stop    : C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC/tb_PTLC.v(174)
+#    Time: 421 ns  Iteration: 0  Instance: /tb_PTLC
+# Break in Module tb_PTLC at C:/Users/w4rds/Documents/GitHub/USC-CODE-S/HDL/PTLC/tb_PTLC.v line 174
+# End time: 17:22:08 on Dec 08,2026, Elapsed time: 0:02:54
+# Errors: 0, Warnings: 0

@@ -1,0 +1,8 @@
+
+State Machine - |PTLC|state
+Name state.WALK_ST state.YELLOW state.GREEN_PEND state.GREEN_IDLE state.CLEAR 
+state.GREEN_IDLE 0 0 0 0 0 
+state.GREEN_PEND 0 0 1 1 0 
+state.YELLOW 0 1 0 1 0 
+state.WALK_ST 1 0 0 1 0 
+state.CLEAR 0 0 0 1 1 
