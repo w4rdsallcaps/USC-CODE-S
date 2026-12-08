@@ -282,7 +282,7 @@ def recv_frame(conn) -> bytes:
 
 
 def derive_session(eph_priv, peer_eph_pub, transcript):
-    # [CONFIDENTIALITY] Shared secret from X25519; reject degenerate output.
+# [CONFIDENTIALITY] Shared secret from X25519; reject degenerate output.
     shared = x25519(eph_priv, peer_eph_pub)
     if shared == bytes(32):
         raise SecurityError("Invalid peer key")
@@ -317,18 +317,18 @@ class Channel:
             raise ValueError("Message too long")
         ctr = struct.pack(">Q", self.send_ctr)
 
-        # 1) Hash of the plaintext message
+ # 1) Hash of the plaintext message
         msg_hash = sha256(msg)
 
-        # [NON-REPUDIATION] Sign (session || direction || counter || message)
-        # with OUR private key.
+# [NON-REPUDIATION] Sign (session || direction || counter || message)
+ # with OUR private key.
         sig = ed_sign(self.sign_secret,
                       self.session_id + self.send_label + ctr + msg)
 
-        # 2) [CONFIDENTIALITY] Encrypt signature || message.
+# 2) [CONFIDENTIALITY] Encrypt signature || message.
         ct = keystream_xor(self.send_enc, ctr, sig + msg)
 
-        # 3) Encryption + Hash combined, then [INTEGRITY] HMAC over counter || ct || msg_hash.
+# 3) Encryption + Hash combined, then [INTEGRITY] HMAC over counter || ct || msg_hash.
         enc_and_hash = ct + msg_hash
         tag = hmac.new(self.send_mac, ctr + enc_and_hash, hashlib.sha256).digest()
 
@@ -350,6 +350,7 @@ class Channel:
         ctr = struct.pack(">Q", self.recv_ctr)
         enc_and_hash, tag = frame[:-MAC_LEN], frame[-MAC_LEN:]
 
+
         # Reverse step 1: verify MAC over Encryption + Hash first
         expected = hmac.new(self.recv_mac, ctr + enc_and_hash, hashlib.sha256).digest()
         if not hmac.compare_digest(tag, expected):
@@ -358,6 +359,7 @@ class Channel:
 
         ct, msg_hash = enc_and_hash[:-HASH_LEN], enc_and_hash[-HASH_LEN:]
 
+
         # Reverse step 2: decrypt ciphertext and verify sender signature
         plain = keystream_xor(self.recv_enc, ctr, ct)
         sig, msg = plain[:SIG_LEN], plain[SIG_LEN:]
@@ -365,6 +367,7 @@ class Channel:
         if not ed_verify(self.verify_pub,
                          self.session_id + self.recv_label + ctr + msg, sig):
             raise SecurityError("Invalid sender signature")
+
 
         # Reverse step 3: recompute hash of decrypted message and compare
         recomputed_hash = sha256(msg)
@@ -378,6 +381,7 @@ class Channel:
         if not hash_ok:
             raise SecurityError("Message hash mismatch")
 
+
         # [NON-REPUDIATION] Keep the signed proof; the sender cannot deny it.
         self.evidence.append((self.recv_ctr, msg, sig))
         self.recv_ctr += 1
@@ -390,6 +394,7 @@ class Channel:
         info = (b"final" + struct.pack(">QQ", c2s, s2c)
                 + self.frames_digest.to_bytes(32, "big"))
         return hkdf(self.final_secret, b"", info, 16).hex().upper()
+
 
 
 # ============================================================= chat loops ===
@@ -433,6 +438,7 @@ def run_chat(ch: Channel, me: str, peer: str):
     print("=" * 50)
 
 
+
 # ========================================================= server handshake ===
 def authenticate_server(conn, my_secret, client_pub) -> "Channel":
     print("[AUTH] Starting mutual authentication...")
@@ -462,6 +468,7 @@ def authenticate_server(conn, my_secret, client_pub) -> "Channel":
                    (keys["s2c_enc"], keys["s2c_mac"]),
                    (keys["c2s_enc"], keys["c2s_mac"]),
                    my_secret, client_pub, session_id, k_final)
+
 
 
 # ==================================================================== main ===
