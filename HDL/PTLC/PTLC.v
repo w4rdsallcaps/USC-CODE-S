@@ -2,7 +2,7 @@
 // Project : PTLC (Pedestrian Traffic Light Controller)
 // Module  : PTLC
 // Course  : CPE 3101L - Introduction to HDL
-// Authors : <FamilyName1, FirstName>, <FamilyName2, FirstName>
+// Authors : Noval,Kineth M., Custodio, Adrian Miguel G.
 //
 // Function:
 //   Moore FSM controlling a vehicle traffic light and a
@@ -62,7 +62,7 @@ module PTLC (
         endcase
     end
 
-    // Output logic (Moore: depends on state only)
+    // Output logic (Moore: depends on state only 
     always @(*) begin
         VEHICLE_GREEN  = 1'b0;
         VEHICLE_YELLOW = 1'b0;

@@ -64,3 +64,27 @@ set_global_assignment -name EDA_TEST_BENCH_NAME tb_PTLC -section_id eda_simulati
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_PTLC
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_PTLC -section_id tb_PTLC
 set_global_assignment -name EDA_TEST_BENCH_FILE tb_PTLC.v -section_id tb_PTLC
+set_location_assignment PIN_A7 -to CLK
+set_location_assignment PIN_B8 -to nRESET
+set_location_assignment PIN_C10 -to REQUEST
+set_location_assignment PIN_C11 -to GREEN_DONE
+set_location_assignment PIN_D12 -to YELLOW_DONE
+set_location_assignment PIN_C12 -to WALK_DONE
+set_location_assignment PIN_A12 -to CLEAR_DONE
+set_location_assignment PIN_A8 -to VEHICLE_GREEN
+set_location_assignment PIN_A9 -to VEHICLE_YELLOW
+set_location_assignment PIN_A10 -to VEHICLE_RED
+set_location_assignment PIN_B10 -to WALK
+set_location_assignment PIN_D13 -to DONT_WALK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to nRESET
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to REQUEST
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GREEN_DONE
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to YELLOW_DONE
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to WALK_DONE
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLEAR_DONE
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VEHICLE_GREEN
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VEHICLE_YELLOW
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VEHICLE_RED
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to WALK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to DONT_WALK
