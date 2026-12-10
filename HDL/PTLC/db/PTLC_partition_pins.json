@@ -1,0 +1,57 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "VEHICLE_GREEN",
+					"strict" : false
+				},
+				{
+					"name" : "VEHICLE_YELLOW",
+					"strict" : false
+				},
+				{
+					"name" : "VEHICLE_RED",
+					"strict" : false
+				},
+				{
+					"name" : "WALK",
+					"strict" : false
+				},
+				{
+					"name" : "DONT_WALK",
+					"strict" : false
+				},
+				{
+					"name" : "YELLOW_DONE",
+					"strict" : false
+				},
+				{
+					"name" : "REQUEST",
+					"strict" : false
+				},
+				{
+					"name" : "GREEN_DONE",
+					"strict" : false
+				},
+				{
+					"name" : "CLEAR_DONE",
+					"strict" : false
+				},
+				{
+					"name" : "WALK_DONE",
+					"strict" : false
+				},
+				{
+					"name" : "CLK",
+					"strict" : false
+				},
+				{
+					"name" : "nRESET",
+					"strict" : false
+				}
+			]
+		}
+	]
+}
